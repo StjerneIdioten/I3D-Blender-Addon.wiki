@@ -1,5 +1,8 @@
 This dev log ties into the issues regarding [#3](/StjerneIdioten/I3D-Blender-Addon/issues/3). 
 
+## Groundwork
+This section describes the initial resource gathering and definitions used for the rest of the implementation. It has no implementation details but just serves to lay down a foundation of information about what we are dealing with. With perhaps a thing or two about which direction it would be smart to take for the implementation.
+
 ### Motivation
 
 When you export your blender project into the I3D format it generates a file from scratch deleting any changes you might have made in GE(Giants Editor), which includes setting up your custom shaders for your materials, from the menu which can be seen in the following image:
@@ -36,3 +39,44 @@ To further know what we are working with, we should take a look into a shader fi
 Opening the shader file and collapsing all of the main tags leaves you with the following:
 
 ![image](https://user-images.githubusercontent.com/11218511/85807490-5a652200-b752-11ea-80d9-aa529b8cba36.png)
+
+It can be seen that it contains four overall sections and I will go through them one by one to explain how the connect with each other.
+
+#### Parameters
+
+Expanding the parameter section we are met with this view (I had to shrink it to fit on the page):
+
+![image](https://user-images.githubusercontent.com/11218511/85807734-10c90700-b753-11ea-952e-496efc327edc.png)
+
+These are **_ALL_** the parameters available for this particular shader, but they are not necessarily all used for every variation of the shader. Most of the definitions are self explanatory such as **'defaultValue'**, **'minValue'** and **'maxValue'**, but some does leave some confusion such as **'group'**. I mentioned that not all variations use all of the parameters. To do this Giants has defined the parameters to belong to certain _groups_ and the variations can then define which _groups_ they will be using, which in turn tells GE which parameters to add to the GUI. From the looks of it GE allows up to 18 different parameters (at least that is how many spots there are in the GUI)
+
+#### Textures
+
+Expanding the textures section we can see that this functions very similarly to the parameters, with the exception that the texture can contain a path to a file (if not using the default one). So we need to get some filepicker action going in blender ;-) I also tried to switch to a variation that uses one of the texture fields and then changing the texture path and it uses the same system of specifying a file in the I3D file, which again is already supported fully.
+
+![image](https://user-images.githubusercontent.com/11218511/85808201-6f42b500-b754-11ea-88f6-00877c7c0e82.png)
+
+#### VertexAttributes
+
+These are a bit special in that it isn't some parameter we set on the material, but rather individual attributes for the vertices themselves. This isn't a trivial thing to add, but to be honest I don't know how many custom vertex attributes there exist across the various shaders? The things we see in the this particular shader are already a part of the exporter. So if you have a uv on your mesh (which you will have per default in blender no matter what) or if you specify a color for a vertex, then this will get exported. I am probably not gonna delve to deep into this and will tackle it if someone reports and issue where they need some extra vertex thing specified.
+
+![image](https://user-images.githubusercontent.com/11218511/85808509-5e467380-b755-11ea-9481-7e940f4c6883.png)
+
+#### Variations
+
+Here comes the actual thing that defines which parameters a given variation needs. As can be seen it is just a single tag with an attribute defining its name and a tag to specify which parameter groups it uses. The body of the element just contains a CDATA block with some setup stuff for the shader (to actually toggle the variation in the code), which we don'r really care for since I ain't trying to actually run the shader.
+
+![image](https://user-images.githubusercontent.com/11218511/85808723-0ceab400-b756-11ea-8b7c-84bd2d3a24cd.png)
+
+#### CodeInjections
+
+The last block is specified a bit strangely under the element _'LodLevel'_, which then contains a _'CodeInjections'_ element. This is where all of the actual shader code is defined and we really don't care about this section for our purposes.
+
+![image](https://user-images.githubusercontent.com/11218511/85808928-98644500-b756-11ea-92c5-69b3f6b2461c.png)
+
+## Proposed solution
+This section describes what I would like to implement for this and the headache of actually getting it to work is described further on in the implementation section.
+
+## Implementation
+This is where we bang our head against the wall trying to get blender to do what we want it to do.
+
