@@ -1,3 +1,5 @@
 * [Home](https://github.com/StjerneIdioten/I3D-Blender-Addon/wiki/Home)
+* [Features](https://github.com/StjerneIdioten/I3D-Blender-Addon/wiki/Features)
+  * [Shader Setup](https://github.com/StjerneIdioten/I3D-Blender-Addon/wiki/Features:-Shader-Setup)
 * [Dev Logs](https://github.com/StjerneIdioten/I3D-Blender-Addon/wiki/Dev-Logs)
   * [Shader Customization](https://github.com/StjerneIdioten/I3D-Blender-Addon/wiki/Dev-Log:-Shader-Customization)
