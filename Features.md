@@ -1,1 +1,1 @@
-This documents the different functionality that is currently implemented in the exporter
+This page summarizes the different features that the exporter has
