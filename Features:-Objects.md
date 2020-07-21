@@ -15,6 +15,6 @@ This page summarizes which blender objects are available for export alongside a 
 
 ***
 
-#### ![image](https://user-images.githubusercontent.com/11218511/88113681-8e493100-cbb2-11ea-837c-4302dcdd2847.png) [Light](https://github.com/StjerneIdioten/I3D-Blender-Addon/wiki/Features:-Export-Camera) 
+#### ![image](https://user-images.githubusercontent.com/11218511/88113681-8e493100-cbb2-11ea-837c-4302dcdd2847.png) [Light](https://github.com/StjerneIdioten/I3D-Blender-Addon/wiki/Features:-Export-Light) 
 
 
