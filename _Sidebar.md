@@ -8,3 +8,4 @@
   * [Shader Setup](https://github.com/StjerneIdioten/I3D-Blender-Addon/wiki/Features:-Shader-Setup)
 * [Dev Logs](https://github.com/StjerneIdioten/I3D-Blender-Addon/wiki/Dev-Logs)
   * [Shader Customization](https://github.com/StjerneIdioten/I3D-Blender-Addon/wiki/Dev-Log:-Shader-Customization)
+  * [Skinned Meshes](https://github.com/StjerneIdioten/I3D-Blender-Addon/wiki/Dev-Log:-Skinned-Meshes)
